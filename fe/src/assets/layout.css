@@ -1,0 +1,170 @@
+/* General Layout */
+.layout {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.site-layout-background {
+  background: #fff;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(90deg, #1890ff 0%, #1890ff 100%);
+  padding: 0 24px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header h2 {
+  color: white;
+  margin: 0 !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header .ant-space {
+  margin: 0;
+}
+
+.header .ant-space-item {
+  color: white !important;
+}
+
+/* Sidebar */
+.site-layout-background.ant-layout-sider {
+  background: #fff;
+  border-right: 1px solid #f0f0f0;
+}
+
+.site-layout-background.ant-layout-sider .ant-menu {
+  border-right: none;
+}
+
+/* Content */
+.site-layout-content {
+  background: #f5f5f5;
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+}
+
+/* Login Page */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: none;
+}
+
+.login-card h1 {
+  color: #1890ff;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.login-card > p {
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+}
+
+/* Tables */
+.ant-table {
+  background: white;
+}
+
+.ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+/* Cards */
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+}
+
+.ant-card-head {
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-card h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1890ff;
+}
+
+/* Buttons */
+.ant-btn-primary {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.ant-btn-primary:hover {
+  background: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* Forms */
+.ant-form-item {
+  margin-bottom: 16px;
+}
+
+.ant-form-item-label > label {
+  font-weight: 500;
+}
+
+/* Modals */
+.ant-modal-header {
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-modal-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .site-layout-background {
+    margin-left: 0;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-card {
+    width: calc(100% - 40px) !important;
+  }
+}
+
+/* Utility */
+.text-center {
+  text-align: center;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}

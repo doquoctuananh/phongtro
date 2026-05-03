@@ -38,4 +38,5 @@ export const notificationApi = {
   updateNotification: (id: number, data: UpdateNotificationRequest) => apiClient.put<Notification>(`/notification/${id}`, data),
   deleteNotification: (id: number) => apiClient.delete(`/notification/${id}`),
   restoreNotification: (id: number) => apiClient.put<Notification>(`/notification/${id}/restore`),
+  sendViolation: (data: { UserId: number; Title: string; Description: string }) => apiClient.post('/Notification/violation', data),
 };

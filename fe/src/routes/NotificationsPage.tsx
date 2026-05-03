@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { Layout, Table, Button, Space, Modal, Form, Input, Select, message, Popconfirm, Tag, Descriptions, Spin } from 'antd';
+import { Layout, Table, Button, Space, Modal, Form, Input, Select, message, Popconfirm, Tag, Descriptions, Spin, InputNumber } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined, EyeOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { notificationApi } from '../callApi/notification.api';
@@ -27,6 +27,7 @@ const NotificationsPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [studentCache, setStudentCache] = useState<Record<number, User>>({});
+  const [studentList, setStudentList] = useState<User[]>([]);
   const [form] = Form.useForm();
   const [user] = useState<LocalUserInfo | null>(() => {
     const userData = localStorage.getItem('user');
@@ -49,6 +50,10 @@ const NotificationsPage: React.FC = () => {
   const canEditStatus = user?.role === 'Admin' || user?.role === 'Staff';
   const canDelete = user?.role === 'Admin';
   const canCreate = user?.role === 'Student';
+  const canSendViolation = user?.role === 'Admin' || user?.role === 'Staff';
+
+  const [isViolationModalVisible, setIsViolationModalVisible] = useState(false);
+  const [violationForm] = Form.useForm();
 
   useEffect(() => {
     const fetchNotifications = async (page: number = 1) => {
@@ -81,6 +86,16 @@ const NotificationsPage: React.FC = () => {
     };
 
     void fetchNotifications(1);
+
+    // load student list for violation selector
+    (async () => {
+      try {
+        const res = await userApi.getStudentList();
+        setStudentList(res.data || []);
+      } catch {
+        // ignore
+      }
+    })();
   }, []);
 
   const loadNotifications = useCallback(async (page: number = 1) => {
@@ -302,6 +317,19 @@ const NotificationsPage: React.FC = () => {
             </Button>
           )}
 
+          {canSendViolation && (
+            <Button
+              type="default"
+              style={{ marginLeft: 8, marginBottom: 16 }}
+              onClick={() => {
+                violationForm.resetFields();
+                setIsViolationModalVisible(true);
+              }}
+            >
+              Gửi vi phạm
+            </Button>
+          )}
+
           <Table
             columns={columns}
             dataSource={notifications}
@@ -315,6 +343,67 @@ const NotificationsPage: React.FC = () => {
               onChange: (page) => loadNotifications(page),
             }}
           />
+
+          <Modal
+            title="Gửi vi phạm"
+            open={isViolationModalVisible}
+            onCancel={() => setIsViolationModalVisible(false)}
+            onOk={() => violationForm.submit()}
+            destroyOnClose
+          >
+            <Form
+              form={violationForm}
+              layout="vertical"
+              onFinish={async (values: { UserId: number; Title: string; Description: string }) => {
+                try {
+                  // POST to violation endpoint
+                  await notificationApi.sendViolation(values);
+                  message.success('Gửi vi phạm thành công');
+                  setIsViolationModalVisible(false);
+                  await loadNotifications(currentPage);
+                } catch (err) {
+                  message.error('Không thể gửi vi phạm');
+                }
+              }}
+            >
+              <Form.Item
+                name="UserId"
+                label="Sinh viên"
+                rules={[{ required: true, message: 'Vui lòng chọn sinh viên' }]}
+              >
+                <Select
+                  showSearch
+                  placeholder="Chọn sinh viên"
+                  optionFilterProp="children"
+                  filterOption={(input, option) =>
+                    String(option?.children).toLowerCase().includes(String(input).toLowerCase())
+                  }
+                >
+                  {studentList.map((s) => (
+                    <Select.Option key={s.id} value={s.id}>
+                      {s.code ? `${s.code} - ${s.name}` : s.name}
+                    </Select.Option>
+                  ))}
+                </Select>
+              </Form.Item>
+
+              <Form.Item
+                name="Title"
+                label="Tiêu đề"
+                rules={[{ required: true, message: 'Vui lòng nhập tiêu đề' }]}
+              >
+                <Input />
+              </Form.Item>
+
+              <Form.Item
+                name="Description"
+                label="Mô tả"
+                rules={[{ required: true, message: 'Vui lòng nhập mô tả' }]}
+              >
+                <Input.TextArea rows={4} />
+              </Form.Item>
+            </Form>
+          </Modal>
 
           <Modal
             title={editingNotif ? 'Cập nhật trạng thái' : 'Tạo yêu cầu'}

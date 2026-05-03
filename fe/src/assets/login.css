@@ -1,12 +1,23 @@
 .login-container {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, rgba(102,126,234,0.6) 0%, rgba(118,75,162,0.6) 100%), url('/images/logo.png');
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(102,126,234,0.6) 0%, rgba(118,75,162,0.6) 100%);
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/logo.png');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+  opacity: 0.45;
+  z-index: 0;
 }
 
 .login-card {
@@ -14,6 +25,8 @@
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   padding: 32px 24px;
+  position: relative;
+  z-index: 1;
 }
 
 .login-card h1 {

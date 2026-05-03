@@ -216,3 +216,4 @@ E:\New folder\phongtrosinhvien\project\be\bin\Debug\net10.0\runtimes\win-x64\nat
 E:\New folder\phongtrosinhvien\project\be\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 E:\New folder\phongtrosinhvien\project\be\bin\Debug\net10.0\runtimes\win\lib\net9.0\System.Windows.Extensions.dll
 E:\New folder\phongtrosinhvien\project\be\bin\Debug\net10.0\be.staticwebassets.runtime.json
+E:\New folder\phongtrosinhvien\project\be\obj\Debug\net10.0\be.sourcelink.json

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Layout, Table, message, Statistic, Row, Col, Card } from 'antd';
+import { Layout, Table, message, Statistic, Row, Col, Card, Modal, Button } from 'antd';
 import { invoiceApi } from '../callApi/invoice.api';
 import type { Invoice } from '../callApi/invoice.api';
 import { contractApi } from '../callApi/contract.api';
@@ -66,6 +66,8 @@ const MyInvoicesPage: React.FC = () => {
   const [totalCount, setTotalCount] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [contractNameById, setContractNameById] = useState<Record<number, string>>({});
+  const [qrVisible, setQrVisible] = useState(false);
+  const [selectedInvoice, setSelectedInvoice] = useState<Invoice | null>(null);
 
   const fetchMyContracts = async () => {
     try {
@@ -149,6 +151,26 @@ const MyInvoicesPage: React.FC = () => {
       key: 'status',
       render: (value: string | undefined) => formatInvoiceStatus(value),
     },
+    {
+      title: 'Thanh toán',
+      key: 'payment',
+      render: (_: any, record: Invoice) => {
+        if (!isPaidStatus(record.status)) {
+          return (
+            <Button
+              type="primary"
+              onClick={() => {
+                setSelectedInvoice(record);
+                setQrVisible(true);
+              }}
+            >
+              Thanh toán
+            </Button>
+          );
+        }
+        return null;
+      },
+    },
   ];
 
   return (
@@ -192,6 +214,27 @@ const MyInvoicesPage: React.FC = () => {
               showTotal: (total) => `Tổng ${total} hóa đơn • Trang hiện tại: ${currentPage}/${totalPages}`,
             }}
           />
+
+          <Modal
+            open={qrVisible}
+            onCancel={() => {
+              setQrVisible(false);
+              setSelectedInvoice(null);
+            }}
+            footer={null}
+            centered
+            title="Thanh toán bằng QR"
+          >
+            <div style={{ textAlign: 'center' }}>
+              <img src="/images/qr.png" alt="QR" style={{ maxWidth: '100%', height: 'auto' }} />
+              {selectedInvoice && (
+                <div style={{ marginTop: 12 }}>
+                  <div>Hóa đơn: {selectedInvoice.id}</div>
+                  <div>Số tiền: {formatMoney(selectedInvoice.total)}</div>
+                </div>
+              )}
+            </div>
+          </Modal>
         </Content>
       </Layout>
     </Layout>
